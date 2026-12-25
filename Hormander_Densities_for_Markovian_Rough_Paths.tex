@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=14pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{microtype,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{24,59,94}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Hormander densities for Markovian rough paths},pdfauthor={Zhouding Liu}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Densities for Markovian rough paths}
+\fancyhead[R]{\small Zhouding Liu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\bhr}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+
+\newcommand{\X}{\mathbf X}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\pv}{{p\text{-var}}}
+\newcommand{\B}{B^{\sigma}_{1,\infty}}
+\newcommand{\Oo}{\mathcal O}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries H\"ormander densities for Markovian rough paths\par}
+\vspace{3mm}
+{\large Zhouding Liu\par}
+\vspace{1.6mm}
+{\small Preliminary research draft \enspace$\cdot$\enspace 22 December 2026\par}
+\end{center}
+
+\begin{abstract}
+We consider rough differential equations driven by a symmetric
+divergence-form diffusion on a free nilpotent group. The horizontal
+coefficient matrix is measurable and uniformly elliptic, and may
+depend on all levels. Where brackets of the solution vector fields
+of length at most $r$ span, the law at each positive time has a
+local $B^\sigma_{1,\infty}$ density for every $0<\sigma<1/r$.
+The same conclusion holds in charts on the orbit of the solution.
+The argument appends short deterministic controls to a final
+random increment. Arbitrarily high finite signature levels are
+available for the approximation, while the cost of the controls
+depends only on the local bracket lengths.
+\end{abstract}
+
+\section{The marginal density question}
+
+Write $G_j=G^j(\R^d)$ for the free step-$j$ nilpotent group, $U_i$
+for its canonical left-invariant horizontal fields, $\lambda_j$ for
+Haar measure, and $|g|$ for Carnot--Carath\'eodory distance to the
+identity. Fix $N\ge2$ and a measurable symmetric matrix field $a$ on
+$G_N$ with $\Lambda^{-1}I\le a\le \Lambda I$. Let $\X$ be the
+continuous Markov diffusion starting at $x_0\in G_N$ for the closure
+of the form
+\[
+ \mathcal E_a(f,g)=\int_{G_N}\sum_{i,j=1}^d
+ a_{ij}(U_i f)(U_j g)\,\dd\lambda_N,\qquad f,g\in C_c^\infty(G_N).
+\]
+We use the heat-kernel version at every starting point. Its increments
+$\X_s^{-1}\X_t$ define a geometric rough path. For
+$V_1,\ldots,V_d\in C_b^\infty(\R^e;\R^e)$ and $y_0\in\R^e$ let
+\begin{equation}\label{rde}
+ \dd Y=\sum_{i=1}^d V_i(Y)\,\dd\X^i,\qquad Y_0=y_0 .
+\end{equation}
+Here $C_b^\infty$ includes boundedness of all derivatives. Throughout,
+a bracket of length one is a field $V_i$. Write $V_{[I]}$ for an
+iterated bracket of length $|I|$.
+
+\begin{theorem}\label{main}
+Let $t>0$. On the open set where the brackets of length at most $r$
+span $\R^e$, the restriction of the law of $Y_t$ has a locally
+$\B$ density for every $0<\sigma<1/r$. In particular, ordinary
+H\"ormander spanning at every point implies absolute continuity at
+every positive time, for every $x_0,y_0$.
+\end{theorem}
+
+For $0<\sigma<1$ we use the translation norm
+\[
+ \|f\|_{\B}=\|f\|_1+
+ \sup_{0<|v|\le1}|v|^{-\sigma}\|f(\cdot+v)-f\|_1 .
+\]
+Local membership means that the measure multiplied by any smooth
+compactly supported cutoff in the stated set has such a density.
+
+Chevyrev and Ogrodnik \cite[Corollary 3.8 and Remark 3.11]{CO}
+prove a marginal density theorem under constant rank of the
+brackets of length strictly greater than $N$ on the orbit. They ask
+if spanning by all brackets suffices. Their proof studies the
+joint process $(\X,Y)$, for which the extra rank condition has
+geometric significance. Theorem~\ref{main} answers the
+full-dimensional question. Section~\ref{orbit} treats the orbit
+formulation. Yang \cite{Yang} obtains smooth densities under
+additional regularity and nondegeneracy assumptions on the noise.
+Our estimates concern fractional regularity.
+
+The distinction can already be seen with $d=e=2$,
+$V_1=\partial_x$ and $V_2=(1+b(x))\partial_y$ for a nonzero,
+nonnegative smooth bump $b$. The fields span everywhere. Brackets
+of length greater than $N$ vanish outside the support of $b$ and
+include $b^{(N)}(x)\partial_y$, nonzero somewhere. Theorem~\ref{main}
+applies with $r=1$.
+
+\paragraph{Plan.}
+We use a final time interval as in short-time methods for densities
+\cite{Romito}. The important comparison is between the true endpoint
+and that endpoint followed by a short control. At high signature
+order the two approximations differ by a right translation of a
+single group argument. We estimate this translation using the
+symmetric form. A family of commutators then tests ordinary Euclidean
+smoothing at the endpoint.
+
+\section{Finite levels and translations}\label{group}
+
+Fix $2<p<3$. For $m\ge N$ let $\pi:G_m\to G_N$ be projection.
+Denote by $S_m(\X)_{u,v}$ the step-$m$ signature increment obtained
+by Lyons extension of the step-two path. We use two classical facts
+from Friz and Victoir \cite[Ch.~16, in particular Theorems 16.11
+and 16.28]{FV}. At each fixed free step the transition density
+has a Gaussian upper bound in the group distance, uniformly over
+the given ellipticity class. Almost everywhere convergence of
+coefficients in that class gives weak convergence of the paths from
+each fixed start in H\"older topology of exponent less than $1/2$.
+A constant time rescaling accounts for a factor $1/2$ in form
+conventions.
+
+\begin{lemma}\label{lift}
+Given the past through $u$, the law of $S_m(\X)_{u,u+s}$
+is the law of $\widehat x^{-1}\widehat X_s$, where
+$\pi\widehat x=\X_u$ and $\widehat X$ starts at $\widehat x$
+with coefficient $a\circ\pi$ on $G_m$. Moreover, for $0<s\le1$
+and $q\ge1$,
+\begin{equation}\label{pv}
+ \sup_x\E^x\|\X\|_{\pv;[0,s]}^q\le C_q s^{q/2}
+\end{equation}
+in the homogeneous step-two rough path norm.
+\end{lemma}
+
+\begin{proof}
+We first identify the projection of $\widehat X$ as a process. For
+smooth bounded uniformly elliptic coefficients constant off a compact
+set on $G_N$, the generator upstairs on $f\circ\pi$ is
+\[
+ \sum_{i,j}U_i\big((a_{ij}\circ\pi) U_j(f\circ\pi)\big)
+ =\left(\sum_{i,j}U_i(a_{ij}U_j f)\right)\circ\pi .
+\]
+One may stop on compact sets upstairs to use these test functions.
+The projected process thus solves the smooth martingale problem
+downstairs. Local uniqueness follows from the smooth square root
+and smooth drift in the sum of squares representation. Both
+diffusions are conservative, so localization identifies their laws.
+
+Approximate $a$ almost everywhere by such smooth fields with common
+ellipticity bounds, using mollification in exponential coordinates
+and a cutoff interpolation with $I$. The preimage under $\pi$ of
+a Haar null set is Haar null by Fubini in graded coordinates.
+The cited convergence theorem on both groups therefore preserves
+the projection identity. Choose a H\"older exponent in $(1/p,1/2)$.
+A $G_m$ path of this regularity, expressed by its increments, is
+uniquely determined by its step-two projection by Lyons extension.
+In particular, all higher increments of $\widehat X$ are precisely
+the extensions of the projected ones. This proves the assertion
+from any fixed starting point, hence also the conditional assertion
+by the Markov property. A lift of the starting point can be chosen
+measurably by setting the extra logarithmic coordinates to zero.
+
+For \eqref{pv}, the heat-kernel bound and the Markov property give
+$\E^x|\X_v^{-1}\X_w|^k\le C_k|w-v|^{k/2}$ for arbitrarily large
+$k$. Rescale $[0,s]$ to $[0,1]$ and dilate group increments by
+$s^{-1/2}$. The quantitative Kolmogorov estimate gives uniform
+moments of a H\"older norm of exponent greater than $1/p$.
+Projection to step two decreases horizontal distances. Rescaling
+back gives \eqref{pv}.
+\end{proof}
+
+\begin{lemma}\label{shift}
+Let $q_s$ be the Haar density of the group increment in
+Lemma~\ref{lift}, for any fixed start. For $0<\theta<1$,
+$0<s\le1$ and $h\in G_m$,
+\begin{equation}\label{tv}
+ \|q_s(\cdot\,h^{-1})-q_s\|_1
+ \le C_{m,\theta}\left(\frac{|h|}{\sqrt s}\right)^\theta
+\end{equation}
+uniformly in the start and in $a$ with fixed $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be the homogeneous dimension of $G_m$ and $P_s$ its
+symmetric diffusion semigroup for $a\circ\pi$. If $k_s$ denotes
+the transition density, then $q_s(g)=k_s(\widehat x,\widehat x g)$
+and
+\[
+ q_s(g)\le Cs^{-Q/2}e^{-c|g|^2/s},\qquad
+ \|\nabla_H q_s\|_2\le Cs^{-1/2-Q/4}.
+\]
+Indeed $k_s(\widehat x,\cdot)=P_{s/2} k_{s/2}(\widehat x,\cdot)$.
+The spectral theorem bounds the form energy of $P_{s/2} f$ by
+$Cs^{-1}\|f\|_2^2$. Use the Gaussian bound at $s/2$, ellipticity,
+and the invariance of $U_i$ under left translation.
+
+For a smooth function $f$ integrate along $g h_v$, with $h_v$
+a horizontal path from the identity to $h^{-1}$. Minkowski's
+inequality and right invariance of Haar measure give
+\[
+ \|f(\cdot\,h^{-1})-f\|_2\le |h|\,\|\nabla_H f\|_2 .
+\]
+Here the path length is minimized after integration. The bound
+passes to $q_s$ by closure in the form norm. Suppose
+$0<b=|h|/\sqrt s\le1$. On the ball of radius $R\sqrt s$, $R\ge2$,
+Cauchy--Schwarz now gives an $L^1$ bound $C R^{Q/2}b$.
+Outside it, the two Gaussian tails have total mass at most
+$Ce^{-c'R^2}$. Taking $R=2b^{-2(1-\theta)/Q}$ proves
+\eqref{tv}. The other cases follow from the trivial bounds.
+\end{proof}
+
+\section{Appending a deterministic control}\label{det}
+
+For a piecewise linear control $c$ in $\R^d$ starting at zero,
+write $L$ for its length and $\Phi_c$ for its endpoint map under
+the fields $V_i$. We use the total length, independently of the
+number and duration of the linear pieces.
+
+\begin{proposition}\label{append}
+Let $m\ge N$, $0<\theta<1$ and $0<s\le\min(1,t)$.
+For any such control with $L\le\sqrt s$ and any bounded Lipschitz
+function $f$,
+\begin{equation}\label{test}
+\begin{split}
+ |\E f(\Phi_c(Y_t))-\E f(Y_t)|
+ &\le C\|f\|_\infty (L/\sqrt s)^\theta\\
+ &\quad+C(\|f\|_\infty+\Lip f)s^{(m+1)/2}.
+\end{split}
+\end{equation}
+The constant may depend on $m,\theta$ and the fields.
+\end{proposition}
+
+\begin{proof}
+Condition at $t-s$ and write $y=Y_{t-s}$,
+$g=S_m(\X)_{t-s,t}$, $h=S_m(c)$, so $|h|\le L$. Define
+the order-$m$ Euler polynomial on $G_m$ by
+\[
+ F_y(g)=y+\sum_{k=1}^m\sum_{i_1,\ldots,i_k}
+ (V_{i_1}\cdots V_{i_k}\id)(y)\,g^{i_1\cdots i_k},
+\]
+using tensor coordinates in increasing integration order, with
+fields acting as differential operators. Let $R$ be the homogeneous
+$p$-variation norm of the step-two driver on the last interval.
+The Euler estimate for geometric rough differential equations
+\cite{Euler,FV}, followed by Chen's identity, gives, when $R+L$
+is sufficiently small,
+\begin{equation}\label{euler}
+ |Y_t-F_y(g)|+|\Phi_c(Y_t)-F_y(gh)|\le C_m(R+L)^{m+1}.
+\end{equation}
+Indeed the second path is the concatenation of the first driver
+with $c$, of rough norm at most $C_p(R+L)$. One may apply the
+higher order Euler estimate with smoothness $m+3/2$ and remove
+the term of degree $m+1$ using the signature bound at that level.
+All bounds are uniform in $y$.
+
+By \eqref{pv} and Markov's inequality the probability of the
+exceptional event in \eqref{euler} is at most $C_ms^{(m+1)/2}$.
+The conditional cost of replacing the two endpoints by the
+polynomials in the test is at most the second term of \eqref{test}.
+For the remaining difference, $y$ is fixed under the conditioning.
+Lemma~\ref{lift} and right invariance of Haar measure give
+\[
+ \left|\int f(F_y(k))
+       \big(q_s(kh^{-1})-q_s(k)\big)\,\dd\lambda_m(k)\right|
+ \le C\|f\|_\infty (L/\sqrt s)^\theta
+\]
+by Lemma~\ref{shift}. Taking expectations proves the result.
+\end{proof}
+
+\section{From brackets to Euclidean smoothing}\label{brackets}
+
+Let $U$ be a relatively compact open set on which $e$ specific
+brackets $W_j=V_{[I_j]}$ of lengths $\ell_j\le r$ give a basis,
+also on $\overline U$. Set $B(z)=(W_1(z),\ldots,W_e(z))$ in
+column notation. For $\chi\in C_c^\infty(U)$ define the measure
+$\nu(\dd z)=\chi(z)\,\mathcal L(Y_t)(\dd z)$.
+
+\begin{lemma}\label{word}
+For $u$ in a bounded subset of $\R^e$ and $0<\rho\le1$ there are
+piecewise linear controls $c_{\rho,u}$, independent of $z$, such that
+\begin{equation}\label{bracket}
+ L(c_{\rho,u})\le C\rho^{1/r},\qquad
+ \Phi_{c_{\rho,u}}(z)=z+\rho B(z)u+O(\rho^{1+1/r})
+\end{equation}
+uniformly for $z\in\overline U$. The controls can be chosen Borel in $u$.
+\end{lemma}
+
+\begin{proof}
+For a field of length one use a single coordinate segment. If
+two control words have leading displacements $\tau^i W$ and
+$\tau^j Z$, follow them by their inverses in the same order.
+The commutator gives leading displacement
+$\tau^{i+j}[W,Z]$, up to the choice of order. Indeed the difference
+of the two compositions has this leading term by Taylor expansion,
+since terms involving both displacements beyond the first mixed
+term have order at least $i+j+1$. Postcomposition by the inverse
+of one of the compositions preserves the leading term. All expansions
+hold with any fixed number of spatial derivatives locally, by
+smoothness of the finitely many flows. This produces for $W_j$
+a word of length $O(\tau)$ with remainder $O(\tau^{\ell_j+1})$.
+Take $\tau=(\rho|u_j|)^{1/\ell_j}$ and reverse the word for a
+negative sign. Concatenating these $e$ words gives \eqref{bracket},
+as their cross terms are $O(\rho^2)$.
+\end{proof}
+
+\begin{lemma}\label{cancel}
+Fix $0<\sigma<1/r$. For any $K\in C_c^\infty(\R^e)$ with
+$\int K=0$ there is a constant $C$ such that
+\begin{equation}\label{kernel}
+ \left|\int\nu(\dd z)\int K(v) f(z+\rho v)\,\dd v\right|
+ \le C\rho^\sigma\big(\|f\|_\infty+\rho\Lip f\big)
+ \qquad (0<\rho\le1)
+\end{equation}
+for every bounded Lipschitz function $f$.
+\end{lemma}
+
+\begin{proof}
+Normalize the expression in parentheses to one. Write $v=B(z)u$
+and put
+\[
+ w(z,u)=\chi(z)|\det B(z)|K(B(z)u)
+\]
+on $U$, extended by zero outside. This function has bounded
+$u$-support, is uniformly Lipschitz in $z$, and
+$\int w(z,u)\,\dd u=0$ for every $z$. In the integral on the
+left of \eqref{kernel}, \eqref{bracket} allows replacement of
+$z+\rho B(z)u$ by $\Phi_{c_{\rho,u}}(z)$ at cost $C\rho^{1/r}$.
+Replacing the factor $w(z,u)$ by $w(\Phi_{c_{\rho,u}}(z),u)$
+costs at most $C\rho^{1/r}$ as well, since the fields are bounded
+and the controls have length $O(\rho^{1/r})$. Consequently, up to
+these errors, the signed integral equals
+\[
+ \int \E\big[f_u(\Phi_{c_{\rho,u}}(Y_t))-f_u(Y_t)\big]\,\dd u,
+ \qquad f_u(z)=w(z,u)f(z).
+\]
+Moving the weight into the test is what permits use of a deterministic
+control in Proposition~\ref{append}. The norms satisfy
+$\|f_u\|_\infty+\rho\Lip f_u\le C$.
+
+Choose $\kappa>0$ small and $\theta<1$ close enough to one that
+$\theta(1/r-\kappa)>\sigma$, then $m\ge N$ so large that
+$\kappa(m+1)>1+\sigma$. Set $s=\rho^{2\kappa}$. For small $\rho$
+we have $s\le t$ and $L\le\sqrt s$ uniformly in $u$.
+Proposition~\ref{append} bounds the last integral by
+\[
+ C\big(\rho^{\theta(1/r-\kappa)}+\rho^{\kappa(m+1)-1}\big).
+\]
+The remaining range of $\rho$ follows by increasing the constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\eta$ be a nonnegative even smooth compactly supported
+probability density, $\eta_b(z)=b^{-e}\eta(z/b)$ and
+$f_\rho=\nu*\eta_{2\rho}*\eta_\rho$. Then
+\[
+ D_\rho=f_\rho-f_{\rho/2}
+       =\nu*(\eta_{2\rho}-\eta_{\rho/2})*\eta_\rho .
+\]
+The common factor $\eta_\rho$ lets us test the difference against
+arbitrary bounded functions. Apply \eqref{kernel} with
+$K=\eta_2-\eta_{1/2}$ and $f=\varphi*\eta_\rho$ for
+$\|\varphi\|_\infty\le1$. Duality gives $\|D_\rho\|_1\le C\rho^\sigma$.
+Replacing $\eta_\rho$ in the test by its reflected first derivatives
+gives $\|\nabla D_\rho\|_1\le C\rho^{\sigma-1}$ since both test norms
+in \eqref{kernel} together cost at most $C/\rho$.
+
+Along $\rho=2^{-j}$ the differences are summable in $L^1$.
+The limit is a density $f_*$ of $\nu$ by weak convergence of
+the mollifications. Translating the telescoping series yields
+\[
+ \|f_*(\cdot+v)-f_*\|_1
+ \le C|v|+C\sum_{j\ge0}2^{-j\sigma}\min(1,2^j|v|)
+ \le C' |v|^\sigma \qquad (0<|v|\le1).
+\]
+A finite partition of unity handles each compact subset of the
+spanning set. Under pointwise H\"ormander spanning the union of
+these open sets over the integer $r$ is all of $\R^e$.
+\end{proof}
+
+\section{The orbit formulation}\label{orbit}
+
+Let $\Oo$ be the orbit through $y_0$ under the flows of the $V_i$,
+with its immersed manifold structure. This is the orbit of the
+solution fields alone. Denote its dimension by $k$.
+
+\begin{theorem}\label{intrinsic}
+If the brackets span $T_z\Oo$ for each $z\in\Oo$, the law of $Y_t$
+is absolutely continuous with respect to any smooth positive
+volume measure on $\Oo$ for every $t>0$. Wherever the brackets
+through length $r$ suffice, the density in local coordinates belongs
+locally to $B^\sigma_{1,\infty}(\R^k)$ for all $0<\sigma<1/r$.
+\end{theorem}
+
+\begin{proof}
+For a zero-dimensional orbit the assertion reduces to a point mass
+on a singleton. Otherwise, the orbit theorem
+\cite[Theorem 3.2]{CO} gives smooth tangent fields on the orbit
+through each point. A solution through any point admits, for a
+short time in both directions, a solution in a chart of that orbit.
+Indeed, solve with the restricted fields in coordinates and compose
+with the immersion. The geometric chain rule and uniqueness identify
+this solution with the ambient one. For the backward direction use
+the reversed rough path. Thus the preimage of each orbit under the
+solution path is relatively open in the time interval. Connectedness
+keeps the entire solution in $\Oo$, and the same argument gives
+continuity in the intrinsic topology. The orbit inclusion is an
+injective Borel map of standard Borel spaces, so intrinsic chart
+observations are measurable.
+
+We detail the localization since a remote part of an immersed orbit
+may pass arbitrarily close in ambient distance. Work in a chart and
+choose relatively compact open sets
+$U_0\Subset U_1\Subset U_2$ in its coordinate image. Test against
+functions supported in $U_0$, extended by zero on the orbit. Extend
+the coordinate fields smoothly with compact support to $\R^k$,
+keeping them unchanged on a neighborhood of $\overline U_2$.
+For sufficiently small $s$ and $L\le\sqrt s$, let $R$ be as in
+\eqref{euler}. There is a fixed $b>0$ such that on $R+L<b$
+the following hold.
+\begin{enumerate}
+\item Starting in $U_1$ at $t-s$, the final driver segment and the
+optional appended control stay in $U_2$.
+\item If either endpoint lies in $U_0$, running the corresponding
+segment backwards places the state at $t-s$ in $U_1$.
+\end{enumerate}
+Both statements follow from the uniform small-norm displacement
+bound for the extended fields, applied also to reversed paths.
+For example, the first two levels in the Euler estimate give a
+bound $C(R+L)$ on every prefix for $R+L$ small. Choose $b$ using
+the two positive coordinate distances to the respective complements.
+
+It follows that the expectation in \eqref{test} can be computed
+with the extended fields, first restricting to starts in $U_1$
+at $t-s$, up to an error $C_m\|f\|_\infty s^{(m+1)/2}$ by
+\eqref{pv}. The restriction is measurable at the conditioning
+time. The estimate thus holds for these chart tests. For a cutoff
+supported compactly in $U_0$ the weight replacement in
+Lemma~\ref{cancel} is also local, by the forward and backward
+displacement bounds for the deterministic words. Applying that
+lemma and the smoothing proof in dimension $k$ proves the chart
+assertion. A countable cover finishes the proof.
+\end{proof}
+
+The argument gives no conclusion about a joint density of
+$(\X_t,Y_t)$ and makes no assertion at the endpoint $\sigma=1/r$.
+
+\begin{thebibliography}{9}\small
+\bibitem{CO}
+I. Chevyrev and M. Ogrodnik.
+\bhr{10.1214/18-EJP184}{A support and density theorem for Markovian rough paths}.
+\emph{Electron. J. Probab.} \textbf{23} (2018), paper 56, 1--16.
+\href{https://arxiv.org/abs/1701.03002}{arXiv:1701.03002}.
+\bibitem{Euler}
+P. Friz and N. Victoir.
+\bhr{10.1016/j.jde.2007.10.008}{Euler estimates for rough differential equations}.
+\emph{J. Differential Equations} \textbf{244} (2008), 388--412.
+\bibitem{FV}
+P. K. Friz and N. B. Victoir.
+\emph{Multidimensional Stochastic Processes as Rough Paths}.
+Cambridge University Press, 2010, Chapters 9, 10 and 16.
+\bibitem{Romito}
+M. Romito.
+\bhr{10.1214/18-EJP242}{A simple method for the existence of a density for stochastic evolutions with rough coefficients}.
+\emph{Electron. J. Probab.} \textbf{23} (2018), paper 113, 1--43.
+\bibitem{Yang}
+G. Yang.
+\bhr{10.1007/s11118-022-10046-5}{A version of H\"ormander's theorem for Markovian rough paths}.
+\emph{Potential Anal.} \textbf{60} (2024), 173--195.
+\end{thebibliography}
+\end{document}
